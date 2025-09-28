@@ -1,7 +1,7 @@
 (function () {
-  // Скрываем заголовок сразу, чтобы не мигал старый текст
+  // Скрываем заголовок полностью, чтобы не мигал старый текст
   var style = document.createElement("style");
-  style.innerHTML = ".banner-info-bg h5 { visibility:hidden; }";
+  style.innerHTML = ".banner-info-bg h5 { display:none; }";
   document.head.appendChild(style);
 
   // Функция получения UTM
@@ -51,17 +51,16 @@
           clearInterval(iv);
           el.innerHTML = chosen;
 
-          // Настройка шрифта для длинных текстов
-          el.style.fontSize = "26px";   // меньше на десктопе
+          // Настройка шрифта
+          el.style.fontSize = "26px";
           el.style.lineHeight = "1.2";
           el.style.wordBreak = "break-word";
-
           if (window.innerWidth < 768) {
             el.style.fontSize = "18px"; // меньше на мобильных
           }
 
-          // Показываем только после замены
-          el.style.visibility = "visible";
+          // Показываем только новый текст
+          el.style.display = "block";
 
           console.log("✅ УТП заменено на:", chosen);
 
