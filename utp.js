@@ -1,5 +1,10 @@
 (function () {
-  // Получаем параметры UTM
+  // Скрываем заголовок сразу, чтобы не мигал старый текст
+  var style = document.createElement("style");
+  style.innerHTML = ".banner-info-bg h5 { visibility:hidden; }";
+  document.head.appendChild(style);
+
+  // Функция получения UTM
   function getParam(name) {
     var search = document.location.search || window.location.search || "";
     if (!search && document.location.href.indexOf("?") > -1) {
@@ -45,9 +50,21 @@
         if (el) {
           clearInterval(iv);
           el.innerHTML = chosen;
+
+          // Настройка шрифта для длинных текстов
+          el.style.fontSize = "26px";   // меньше на десктопе
+          el.style.lineHeight = "1.2";
+          el.style.wordBreak = "break-word";
+
+          if (window.innerWidth < 768) {
+            el.style.fontSize = "18px"; // меньше на мобильных
+          }
+
+          // Показываем только после замены
+          el.style.visibility = "visible";
+
           console.log("✅ УТП заменено на:", chosen);
 
-          // Лог в dataLayer для аналитики
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({
             event: "utpShown",
@@ -58,7 +75,7 @@
           });
         }
         if (++tries > 50) clearInterval(iv);
-      }, 200);
+      }, 50);
     } else {
       console.log("❌ Нет совпадения ключа в utpMap:", key);
     }
@@ -66,3 +83,4 @@
     console.log("❌ UTM не найдены в URL");
   }
 })();
+
